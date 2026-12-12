@@ -1,3 +1,22 @@
+/*
+SCRIPT NAME    : f_fcb_laliga_player_goal_contribution.sql
+PROJECT        : BarcaKings Analytics
+VERSION        : 1.0
+
+DESCRIPTION:
+    Laliga Stats Fact Table for FCB players
+
+SOURCE TABLES:
+    - workspace.bk_curated.fcb_full_squad
+    - workspace.bk_curated.fcb_players_stats
+
+TARGET TABLES:
+    - workspace.bk_consumable.f_fcb_laliga_player_goal_contribution
+
+EXECUTION FREQUENCY:
+    Daily - Truncate & Load
+*/
+
 SELECT
     'football'                                                          AS sport,
     TRIM(sts.shirt_number)                                              AS jersey_number,
