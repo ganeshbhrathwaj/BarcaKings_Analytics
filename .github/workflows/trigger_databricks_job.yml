@@ -40,3 +40,21 @@ jobs:
             
           run: |
             databricks jobs run-now "1040308912342202"
+
+  trigger-barca-consumable:
+      name: Trigger Barca Consumable Job
+      needs: trigger-barca-curated
+      runs-on: ubuntu-latest
+      environment: main
+  
+      steps:
+        - name: Install Databricks CLI
+          uses: databricks/setup-cli@main
+  
+        - name: football_curated_data
+          env:
+            DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+            DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+            
+          run: |
+            databricks jobs run-now "410172142353163"
